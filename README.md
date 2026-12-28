@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/drewbabel/uart/actions/workflows/ci.yml/badge.svg)](https://github.com/drewbabel/uart/actions/workflows/ci.yml)
 
-A configurable 8N1 UART core in SystemVerilog, verified in loopback on a Basys 3, with:
+A configurable 8N1 UART core verified in loopback on a Basys 3, with:
 
 - A transmitter that serializes a parallel byte behind start and stop bits through a `tx_ready` handshake.
 - A receiver that oversamples the incoming line to recover each byte and flags framing errors.
