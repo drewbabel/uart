@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/drewbabel/uart/actions/workflows/ci.yml/badge.svg)](https://github.com/drewbabel/uart/actions/workflows/ci.yml)
 
-A configurable 8N1 UART core in SystemVerilog, verified in loopback on a Basys 3, with:
+A configurable 8N1 UART core verified in loopback on a Basys 3, with:
 
 - A transmitter that serializes a parallel byte behind start and stop bits through a `tx_ready` handshake.
 - A receiver that oversamples the incoming line to recover each byte and flags framing errors.
@@ -43,8 +43,9 @@ Utilization comes from AMD Vivado 2026.1 out-of-context synthesis for the Xilinx
 make MOD=uart_rx                    # run a module's testbench
 make wave MOD=uart_rx               # run the testbench and open the waveform in Surfer
 make formal MOD=uart_rx             # run the module's SymbiYosys proof
+make formal wave MOD=uart_rx        # run the proof and open the waveform if it fails
+make formal view MOD=uart_rx        # open a past formal waveform in Surfer
 make trace MOD=uart_rx              # print a formal counterexample as text
-make view-formal MOD=uart_rx        # open a formal waveform in Surfer
 make cocotb                         # run the top-level cocotb loopback test
 ./fmax.sh uart_tx tt_uart_tx clk    # fmax and utilization
 ```
