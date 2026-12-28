@@ -4,10 +4,10 @@
 
 A configurable 8N1 UART core verified in loopback on a Basys 3, with:
 
-- A transmitter that serializes a parallel byte behind start and stop bits through a `tx_ready` handshake.
+- A transmitter with a `tx_ready` handshake that frames each byte with start and stop bits.
 - A receiver that oversamples the incoming line to recover each byte and flags framing errors.
 - A tick generator dividing the system clock to the baud rate and the receiver oversample rate.
-- A two-flop synchronizer guarding the asynchronous receive input against metastability.
+- A two-flop synchronizer on the asynchronous receive input.
 
 ![Block diagram](docs/block_diagram.svg)
 
@@ -21,7 +21,7 @@ A configurable 8N1 UART core verified in loopback on a Basys 3, with:
 | `uart_rx` | Self-checking testbench + SymbiYosys proofs |
 | `uart` | cocotb loopback + FPGA validation |
 
-The formal proofs establish the transmit `tx_ready` handshake protocol, stable framing with idle-line enforcement, and receiver framing correctness under the oversampling assumptions.
+The proofs show that `tx_ready` stays low in the start and data states, that the idle transmit line is high, and that the receiver's valid and error pulses last 1 cycle.
 
 ## Implementation
 
@@ -34,8 +34,6 @@ Utilization comes from AMD Vivado 2026.1 out-of-context synthesis for the Xilinx
 | `uart_tx` | 29 | 26 | 318.5 MHz |
 | `uart_rx` | 34 | 30 | 315.8 MHz |
 | `uart` | 57 | 56 | |
-
-`fmax.sh` places and routes each module in a registered-boundary harness, and `vivado/fmax.tcl` drives the same harnesses to reproduce the frequencies above.
 
 ## Building and running
 
